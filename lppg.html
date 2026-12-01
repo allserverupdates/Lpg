@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick LPG Connection Form</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, sans-serif; }
+    body { background: #f3f4f6; padding: 20px; display: flex; justify-content: center; }
+    form { background: #fff; padding: 24px; border-radius: 8px; max-width: 480px; width: 100%; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+    h2 { margin: 0 0 16px; color: #0f4c81; font-size: 1.3rem; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin: 12px 0 4px; color: #374151; }
+    input, select, textarea { width: 100%; padding: 9px 10px; border: 1px solid #d1d5db; border-radius: 5px; font-size: 0.95rem; }
+    .row { display: flex; gap: 10px; }
+    .row > div { flex: 1; }
+    .check { display: flex; align-items: flex-start; gap: 8px; margin-top: 14px; font-size: 0.82rem; color: #4b5563; }
+    .check input { width: auto; margin-top: 3px; }
+    button { width: 100%; margin-top: 18px; padding: 11px; background: #0f4c81; color: #fff; border: none; border-radius: 5px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    button:hover { background: #0a355c; }
+    #msg { margin-top: 12px; text-align: center; font-weight: 600; color: #059669; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <form id="shortLpgForm">
+    <h2>LPG New Connection Form</h2>
+
+    <label>Oil Company *</label>
+    <select name="company" required>
+      <option value="">-- Select Provider --</option>
+      <option value="Indane">Indane (IOCL)</option>
+      <option value="Bharat Gas">Bharat Gas (BPCL)</option>
+      <option value="HP Gas">HP Gas (HPCL)</option>
+    </select>
+
+    <label>Full Name (as per ID) *</label>
+    <input type="text" name="name" placeholder="Enter full name" required />
+
+    <div class="row">
+      <div>
+        <label>Mobile Number *</label>
+        <input type="tel" name="mobile" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit number" required />
+      </div>
+      <div>
+        <label>Aadhaar Number *</label>
+        <input type="text" name="aadhaar" pattern="[0-9]{12}" maxlength="12" placeholder="12-digit UID" required />
+      </div>
+    </div>
+
+    <label>Full Address *</label>
+    <textarea name="address" rows="2" placeholder="House No, Street, City" required></textarea>
+
+    <div class="row">
+      <div>
+        <label>PIN Code *</label>
+        <input type="text" name="pincode" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit PIN" required />
+      </div>
+      <div>
+        <label>Cylinder Type *</label>
+        <select name="cylinder" required>
+          <option value="14.2 kg (Single)">14.2 kg (Single)</option>
+          <option value="14.2 kg (Double)">14.2 kg (Double)</option>
+          <option value="5 kg (Small)">5 kg (Small)</option>
+        </select>
+      </div>
+    </div>
+
+    <label class="check">
+      <input type="checkbox" required />
+      <span>I confirm my household does not already have an active domestic LPG connection at this address.</span>
+    </label>
+
+    <button type="submit">Submit Request</button>
+    <div id="msg"></div>
+  </form>
+
+  <script>
+    document.getElementById('shortLpgForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const ref = 'LPG-' + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('msg').textContent = '✓ Submitted! Reference ID: ' + ref;
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
